@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Royal Grill - Menu Gourmet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
+        
+        .royal-font { font-family: 'Playfair Display', serif; }
+        .elegant-font { font-family: 'Cormorant Garamond', serif; }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #d4af37, #ffd700, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .royal-border {
+            border-image: linear-gradient(45deg, #d4af37, #ffd700) 1;
+        }
+        
+        .menu-item {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            transform: scale(1);
+        }
+        
+        .menu-item:hover {
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            transform: scale(1.02);
+        }
+        
+        .menu-item:active {
+            transform: scale(0.98);
+            transition: all 0.1s ease;
+        }
+        
+        .menu-card {
+            background: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(2px);
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-card > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        @media (min-width: 640px) {
+            .menu-card {
+                padding: 2rem;
+            }
+        }
+        
+        .menu-item:hover .menu-card {
+            border-color: rgba(212, 175, 55, 0.6);
+        }
+        
+        .menu-item:hover .menu-card::before {
+            background: rgba(30, 41, 59, 0.75);
+        }
+        
+        .crown-decoration::before {
+            content: "♔";
+            color: #d4af37;
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+        
+        .ornament::before,
+        .ornament::after {
+            content: "❦";
+            color: #d4af37;
+            font-size: 0.8em;
+        }
+        
+        .ornament::before { margin-right: 8px; }
+        .ornament::after { margin-left: 8px; }
+        
+        .product-details {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 600px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        /* Scroll personalizado para as modais */
+        .product-details::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .product-details::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        
+        .product-details::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d4af37, #ffd700);
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .product-details::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .product-details::-webkit-scrollbar-thumb:active {
+            background: linear-gradient(135deg, #b8860b, #d4af37);
+        }
+        
+        /* Para Firefox */
+        .product-details {
+            scrollbar-width: thin;
+            scrollbar-color: #d4af37 rgba(30, 41, 59, 0.3);
+        }
+        
+        /* Seta elegante com efeito de piscar */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 50%;
+            right: 20px;
+            transform: translateY(50%);
+            z-index: 1002;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .scroll-indicator.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .scroll-arrow {
+            color: #d4af37;
+            font-size: 28px;
+            animation: elegantBlink 2s ease-in-out infinite;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .scroll-text {
+            color: #d4af37;
+            font-size: 11px;
+            margin-top: 6px;
+            text-align: center;
+            opacity: 0.9;
+            animation: elegantBlink 2s ease-in-out infinite;
+            animation-delay: 0.1s;
+            background: rgba(30, 41, 59, 0.9);
+            padding: 4px 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            white-space: nowrap;
+        }
+        
+        @keyframes elegantBlink {
+            0%, 100% { 
+                opacity: 0.4;
+                transform: translateY(0px);
+            }
+            50% { 
+                opacity: 1;
+                transform: translateY(3px);
+            }
+        }
+        
+        /* Efeito de brilho adicional */
+        .scroll-arrow::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            border-radius: 50%;
+            animation: shimmer 3s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .product-details.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .product-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .product-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #d4af37;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .close-btn:hover {
+            color: #ffd700;
+        }
+        
+        /* Animações de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes goldShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        /* Classes de animação */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-fade-in-down {
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+        
+        .animate-fade-in-left {
+            animation: fadeInLeft 0.8s ease-out forwards;
+        }
+        
+        .animate-fade-in-right {
+            animation: fadeInRight 0.8s ease-out forwards;
+        }
+        
+        .animate-scale-in {
+            animation: scaleIn 0.8s ease-out forwards;
+        }
+        
+        .animate-delay-100 { animation-delay: 0.1s; }
+        .animate-delay-200 { animation-delay: 0.2s; }
+        .animate-delay-300 { animation-delay: 0.3s; }
+        .animate-delay-400 { animation-delay: 0.4s; }
+        .animate-delay-500 { animation-delay: 0.5s; }
+        .animate-delay-600 { animation-delay: 0.6s; }
+        .animate-delay-700 { animation-delay: 0.7s; }
+        .animate-delay-800 { animation-delay: 0.8s; }
+        
+        /* Estado inicial dos elementos animados */
+        .animate-on-load {
+            opacity: 0;
+        }
+        
+        /* Efeito de brasas elegantes */
+        .ember-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .ember {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, #ff2d00 0%, #ff6600 30%, #ff9900 60%, transparent 80%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: emberRise linear infinite;
+            box-shadow: 0 0 8px rgba(255, 45, 0, 0.9), 0 0 16px rgba(255, 102, 0, 0.6), 0 0 24px rgba(255, 153, 0, 0.3);
+        }
+        
+        .ember.large {
+            width: 5px;
+            height: 5px;
+            background: radial-gradient(circle, #ff1100 0%, #ff4400 25%, #ff7700 50%, #ffaa00 70%, transparent 85%);
+            box-shadow: 0 0 12px rgba(255, 17, 0, 1), 0 0 20px rgba(255, 68, 0, 0.8), 0 0 32px rgba(255, 119, 0, 0.4);
+        }
+        
+        .ember.small {
+            width: 2px;
+            height: 2px;
+            background: radial-gradient(circle, #cc1100 0%, #ff3300 40%, #ff6600 70%, transparent 85%);
+            box-shadow: 0 0 6px rgba(204, 17, 0, 0.8), 0 0 12px rgba(255, 51, 0, 0.5), 0 0 18px rgba(255, 102, 0, 0.2);
+        }
+        
+        @keyframes emberRise {
+            0% {
+                transform: translateY(100vh) translateX(0px) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) translateX(5px) scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translateY(50vh) translateX(-10px) scale(1.2);
+            }
+            80% {
+                opacity: 0.4;
+                transform: translateY(20vh) translateX(15px) scale(0.8);
+            }
+            100% {
+                transform: translateY(-10vh) translateX(-5px) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Variações de movimento para as brasas */
+        .ember:nth-child(odd) {
+            animation-duration: 8s;
+            animation-delay: 0s;
+        }
+        
+        .ember:nth-child(even) {
+            animation-duration: 12s;
+            animation-delay: -2s;
+        }
+        
+        .ember:nth-child(3n) {
+            animation-duration: 10s;
+            animation-delay: -4s;
+        }
+        
+        .ember:nth-child(4n) {
+            animation-duration: 14s;
+            animation-delay: -1s;
+        }
+        
+        .ember:nth-child(5n) {
+            animation-duration: 9s;
+            animation-delay: -3s;
+        }
+        
+        /* Efeito de calor intenso no fundo */
+        .heat-distortion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(255, 45, 0, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 90%, rgba(255, 17, 0, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(204, 17, 0, 0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at 30% 70%, rgba(255, 102, 0, 0.03) 0%, transparent 40%);
+            animation: heatWave 15s ease-in-out infinite;
+        }
+        
+        @keyframes heatWave {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.05);
+            }
+        }
+        
+        /* Efeito shimmer no título */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #d4af37 0%, #ffd700 50%, #d4af37 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: goldShimmer 3s ease-in-out infinite;
+        }
+        
+        /* Animação para os cards do menu */
+        .menu-item {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            transform: scale(1);
+        }
+        
+        .menu-item.animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .menu-item.animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 min-h-screen">
+    <!-- Efeito de brasas elegantes -->
+    <div class="heat-distortion"></div>
+    <div class="ember-container" id="emberContainer"></div>
+    
+    <!-- Header -->
+    <header class="text-center py-8 sm:py-12 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="royal-font text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold gold-shimmer mb-4 animate-on-load animate-fade-in-down">Le Royal Grill</h1>
+            <div class="flex items-center justify-center mb-6 animate-on-load animate-scale-in animate-delay-300">
+                <div class="h-px bg-gradient-to-r from-transparent via-yellow-600 to-transparent w-16 sm:w-24 md:w-32"></div>
+                <span class="text-yellow-600 text-xl sm:text-2xl mx-2 sm:mx-4">♔</span>
+                <div class="h-px bg-gradient-to-r from-transparent via-yellow-600 to-transparent w-16 sm:w-24 md:w-32"></div>
+            </div>
+            <p class="elegant-font text-lg sm:text-xl text-gray-300 italic px-4 animate-on-load animate-fade-in-up animate-delay-500">Carnes Nobres & Experiências Gastronômicas Reais</p>
+        </div>
+    </header>
+
+    <!-- Menu Container -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
+        <!-- Entradas Reais -->
+        <section class="mb-12 sm:mb-16">
+            <h2 class="royal-font text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-12 crown-decoration text-yellow-600 animate-on-load animate-fade-in-up animate-delay-700">Entradas Reais</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+                <div class="menu-item animate-on-scroll" onclick="showProduct('foiegras')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80')">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <h3 class="royal-font text-xl sm:text-2xl font-semibold text-yellow-600 mb-2 sm:mb-0">Foie Gras Imperial</h3>
+                            <span class="elegant-font text-lg sm:text-xl text-gray-300">R$ 180</span>
+                        </div>
+                        <p class="elegant-font text-gray-400 text-base sm:text-lg leading-relaxed">Foie gras francês grelhado com redução de vinho do Porto, figos caramelizados e brioche artesanal tostado</p>
+                        <div class="text-center mt-4">
+                            <span class="text-2xl sm:text-3xl">🍽️</span>
+                            <p class="elegant-font text-yellow-600 text-xs sm:text-sm mt-2">Clique para ver detalhes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item animate-on-scroll" onclick="showProduct('carpaccio')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <h3 class="royal-font text-xl sm:text-2xl font-semibold text-yellow-600 mb-2 sm:mb-0">Carpaccio de Wagyu</h3>
+                            <span class="elegant-font text-lg sm:text-xl text-gray-300">R$ 220</span>
+                        </div>
+                        <p class="elegant-font text-gray-400 text-base sm:text-lg leading-relaxed">Finas lâminas de Wagyu A5 com rúcula selvagem, parmesão 24 meses e trufa negra do Périgord</p>
+                        <div class="text-center mt-4">
+                            <span class="text-2xl sm:text-3xl">🥩</span>
+                            <p class="elegant-font text-yellow-600 text-xs sm:text-sm mt-2">Clique para ver detalhes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item animate-on-scroll" onclick="showProduct('ostras')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80')">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <h3 class="royal-font text-xl sm:text-2xl font-semibold text-yellow-600 mb-2 sm:mb-0">Ostras Royales</h3>
+                            <span class="elegant-font text-lg sm:text-xl text-gray-300">R$ 45/unid</span>
+                        </div>
+                        <p class="elegant-font text-gray-400 text-base sm:text-lg leading-relaxed">Ostras Gillardeau francesas com mignonette de champagne e caviar Ossetra</p>
+                        <div class="text-center mt-4">
+                            <span class="text-2xl sm:text-3xl">🦪</span>
+                            <p class="elegant-font text-yellow-600 text-xs sm:text-sm mt-2">Clique para ver detalhes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item animate-on-scroll" onclick="showProduct('tartare')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1631&q=80')">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <h3 class="royal-font text-xl sm:text-2xl font-semibold text-yellow-600 mb-2 sm:mb-0">Tartare de Cordeiro</h3>
+                            <span class="elegant-font text-lg sm:text-xl text-gray-300">R$ 165</span>
+                        </div>
+                        <p class="elegant-font text-gray-400 text-base sm:text-lg leading-relaxed">Cordeiro patagônico em tartare com alcaparras, mostarda Dijon e gema de ovo de codorna</p>
+                        <div class="text-center mt-4">
+                            <span class="text-2xl sm:text-3xl">🍖</span>
+                            <p class="elegant-font text-yellow-600 text-xs sm:text-sm mt-2">Clique para ver detalhes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carnes Nobres -->
+        <section class="mb-12 sm:mb-16">
+            <h2 class="royal-font text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-12 crown-decoration text-yellow-600 animate-on-scroll">Carnes Nobres da Casa</h2>
+            <div class="space-y-6 sm:space-y-8">
+                <div class="menu-item animate-on-scroll" onclick="showProduct('wagyu')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <h3 class="royal-font text-2xl sm:text-3xl font-semibold text-yellow-600 ornament mb-2 sm:mb-0">Wagyu A5 Imperial</h3>
+                            <span class="elegant-font text-xl sm:text-2xl text-gray-300">R$ 890</span>
+                        </div>
+                        <p class="elegant-font text-gray-400 text-base sm:text-lg leading-relaxed mb-4">O mais nobre dos cortes: Wagyu japonês A5 grelhado na perfeição, acompanhado de sal marinho de Guérande e wasabi fresco. Uma experiência única e inesquecível.</p>
+                        <p class="text-yellow-600 elegant-font italic mb-4 text-sm sm:text-base">Porção: 300g | Tempo de preparo: 25 min</p>
+                        <div class="text-center">
+                            <span class="text-3xl sm:text-4xl">🥩</span>
+                            <p class="elegant-font text-yellow-600 text-xs sm:text-sm mt-2">Clique para ver detalhes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item animate-on-scroll" onclick="showProduct('tomahawk')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <h3 class="royal-font text-2xl sm:text-3xl font-semibold text-yellow-600 ornament mb-2 sm:mb-0">Tomahawk Real</h3>
+                            <span class="elegant-font text-xl sm:text-2xl text-gray-300">R$ 650</span>
+                        </div>
+                        <p class="elegant-font text-gray-400 text-base sm:text-lg leading-relaxed mb-4">Majestoso Tomahawk de 1,2kg maturado por 45 dias, grelhado no carvão e finalizado com manteiga de ervas finas e flor de sal.</p>
+                        <p class="text-yellow-600 elegant-font italic mb-4 text-sm sm:text-base">Porção: 1,2kg (para 2-3 pessoas) | Tempo de preparo: 35 min</p>
+                        <div class="text-center">
+                            <span class="text-3xl sm:text-4xl">🪓</span>
+                            <p class="elegant-font text-yellow-600 text-xs sm:text-sm mt-2">Clique para ver detalhes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item animate-on-scroll" onclick="showProduct('wellington')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80')">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <h3 class="royal-font text-2xl sm:text-3xl font-semibold text-yellow-600 ornament mb-2 sm:mb-0">Filet Wellington Nobre</h3>
+                            <span class="elegant-font text-xl sm:text-2xl text-gray-300">R$ 420</span>
+                        </div>
+                        <p class="elegant-font text-gray-400 text-base sm:text-lg leading-relaxed mb-4">Filet mignon premium envolvido em duxelles de cogumelos porcini e massa folhada artesanal, servido com molho de vinho tinto.</p>
+                        <p class="text-yellow-600 elegant-font italic mb-4 text-sm sm:text-base">Porção: 400g | Tempo de preparo: 40 min</p>
+                        <div class="text-center">
+                            <span class="text-3xl sm:text-4xl">👑</span>
+                            <p class="elegant-font text-yellow-600 text-xs sm:text-sm mt-2">Clique para ver detalhes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item animate-on-scroll" onclick="showProduct('cordeiro')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1631&q=80')">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <h3 class="royal-font text-2xl sm:text-3xl font-semibold text-yellow-600 ornament mb-2 sm:mb-0">Cordeiro da Patagônia</h3>
+                            <span class="elegant-font text-xl sm:text-2xl text-gray-300">R$ 380</span>
+                        </div>
+                        <p class="elegant-font text-gray-400 text-base sm:text-lg leading-relaxed mb-4">Carré de cordeiro patagônico com crosta de ervas provençais, acompanhado de ratatouille e jus de cordeiro com vinho Malbec.</p>
+                        <p class="text-yellow-600 elegant-font italic mb-4 text-sm sm:text-base">Porção: 350g | Tempo de preparo: 30 min</p>
+                        <div class="text-center">
+                            <span class="text-3xl sm:text-4xl">🐑</span>
+                            <p class="elegant-font text-yellow-600 text-xs sm:text-sm mt-2">Clique para ver detalhes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acompanhamentos -->
+        <section class="mb-12 sm:mb-16">
+            <h2 class="royal-font text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-12 crown-decoration text-yellow-600 animate-on-scroll">Acompanhamentos Refinados</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <div class="menu-item animate-on-scroll" onclick="showProduct('batatas')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                        <h3 class="royal-font text-lg sm:text-xl font-semibold text-yellow-600 mb-3">Batatas Duquesa</h3>
+                        <p class="elegant-font text-gray-400 mb-3 text-sm sm:text-base">Com trufa negra e queijo gruyère</p>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="elegant-font text-base sm:text-lg text-gray-300">R$ 85</span>
+                            <span class="text-xl sm:text-2xl">🥔</span>
+                        </div>
+                        <p class="elegant-font text-yellow-600 text-xs sm:text-sm text-center">Clique para ver detalhes</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item animate-on-scroll" onclick="showProduct('aspargos')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80')">
+                        <h3 class="royal-font text-lg sm:text-xl font-semibold text-yellow-600 mb-3">Aspargos Grelhados</h3>
+                        <p class="elegant-font text-gray-400 mb-3 text-sm sm:text-base">Com hollandaise de limão siciliano</p>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="elegant-font text-base sm:text-lg text-gray-300">R$ 75</span>
+                            <span class="text-xl sm:text-2xl">🌿</span>
+                        </div>
+                        <p class="elegant-font text-yellow-600 text-xs sm:text-sm text-center">Clique para ver detalhes</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item animate-on-scroll" onclick="showProduct('cogumelos')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1506976785307-8732e854ad03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80')">
+                        <h3 class="royal-font text-lg sm:text-xl font-semibold text-yellow-600 mb-3">Cogumelos Selvagens</h3>
+                        <p class="elegant-font text-gray-400 mb-3 text-sm sm:text-base">Salteados com alho e tomilho</p>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="elegant-font text-base sm:text-lg text-gray-300">R$ 95</span>
+                            <span class="text-xl sm:text-2xl">🍄</span>
+                        </div>
+                        <p class="elegant-font text-yellow-600 text-xs sm:text-sm text-center">Clique para ver detalhes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobremesas -->
+        <section class="mb-12 sm:mb-16">
+            <h2 class="royal-font text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-12 crown-decoration text-yellow-600 animate-on-scroll">Doces Finais Majestosos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+                <div class="menu-item animate-on-scroll" onclick="showProduct('souffle')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80')">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <h3 class="royal-font text-xl sm:text-2xl font-semibold text-yellow-600 mb-2 sm:mb-0">Soufflé de Chocolate</h3>
+                            <span class="elegant-font text-lg sm:text-xl text-gray-300">R$ 120</span>
+                        </div>
+                        <p class="elegant-font text-gray-400 text-base sm:text-lg leading-relaxed mb-4">Com chocolate Valrhona 70% e sorvete de baunilha Madagascar</p>
+                        <div class="text-center">
+                            <span class="text-2xl sm:text-3xl">🍫</span>
+                            <p class="elegant-font text-yellow-600 text-xs sm:text-sm mt-2">Clique para ver detalhes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item animate-on-scroll" onclick="showProduct('brulee')">
+                    <div class="menu-card" style="background-image: url('https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                            <h3 class="royal-font text-xl sm:text-2xl font-semibold text-yellow-600 mb-2 sm:mb-0">Crème Brûlée Real</h3>
+                            <span class="elegant-font text-lg sm:text-xl text-gray-300">R$ 95</span>
+                        </div>
+                        <p class="elegant-font text-gray-400 text-base sm:text-lg leading-relaxed mb-4">Infusionado com baunilha de Tahiti e açúcar cristalizado</p>
+                        <div class="text-center">
+                            <span class="text-2xl sm:text-3xl">🍮</span>
+                            <p class="elegant-font text-yellow-600 text-xs sm:text-sm mt-2">Clique para ver detalhes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Botão WhatsApp -->
+        <div class="text-center py-8 sm:py-12 px-4">
+            <a href="https://wa.me/5512991705830?text=Olá! Gostaria de saber mais sobre o Le Royal Grill e fazer uma reserva." 
+               target="_blank" 
+               class="whatsapp-btn inline-flex items-center px-6 sm:px-8 md:px-12 py-3 sm:py-4 text-lg sm:text-xl font-semibold text-slate-900 bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 rounded-full shadow-2xl hover:shadow-yellow-500/25 transform hover:scale-105 transition-all duration-300 elegant-font">
+                <svg class="w-6 h-6 sm:w-8 sm:h-8 mr-3 sm:mr-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.893 3.506"/>
+                </svg>
+                Saiba Mais
+            </a>
+        </div>
+
+        <!-- Localização -->
+        <section class="mb-12 sm:mb-16">
+            <h2 class="royal-font text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-12 crown-decoration text-yellow-600 animate-on-scroll">Onde Estamos</h2>
+            
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-yellow-600/30 p-6 sm:p-8 shadow-2xl">
+                <!-- Informações de Localização -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="text-yellow-600 text-2xl mt-1">📍</div>
+                            <div>
+                                <h3 class="royal-font text-xl text-yellow-600 mb-2">Endereço</h3>
+                                <p class="elegant-font text-gray-300 text-lg leading-relaxed">
+                                    Rua Augusta, 2500<br>
+                                    Jardins - São Paulo, SP<br>
+                                    CEP: 01412-100
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="text-yellow-600 text-2xl mt-1">🕒</div>
+                            <div>
+                                <h3 class="royal-font text-xl text-yellow-600 mb-2">Horário de Funcionamento</h3>
+                                <div class="elegant-font text-gray-300 space-y-1">
+                                    <p>Segunda a Quinta: 18h às 00h</p>
+                                    <p>Sexta e Sábado: 18h às 02h</p>
+                                    <p>Domingo: 18h às 23h</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="text-yellow-600 text-2xl mt-1">🚗</div>
+                            <div>
+                                <h3 class="royal-font text-xl text-yellow-600 mb-2">Estacionamento</h3>
+                                <p class="elegant-font text-gray-300">
+                                    Valet disponível<br>
+                                    Estacionamento próprio com 50 vagas
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="text-yellow-600 text-2xl mt-1">📞</div>
+                            <div>
+                                <h3 class="royal-font text-xl text-yellow-600 mb-2">Contato</h3>
+                                <div class="elegant-font text-gray-300 space-y-1">
+                                    <p>Reservas: (12) 99170-5830</p>
+                                    <p>Telefone: (11) 3456-7890</p>
+                                    <p>Email: contato@leroyalgrill.com.br</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="text-yellow-600 text-2xl mt-1">🚇</div>
+                            <div>
+                                <h3 class="royal-font text-xl text-yellow-600 mb-2">Transporte Público</h3>
+                                <div class="elegant-font text-gray-300 space-y-1">
+                                    <p>Metrô: Estação Consolação (300m)</p>
+                                    <p>Ônibus: Linhas 107M, 174, 2175</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="text-yellow-600 text-2xl mt-1">ℹ️</div>
+                            <div>
+                                <h3 class="royal-font text-xl text-yellow-600 mb-2">Informações</h3>
+                                <div class="elegant-font text-gray-300 space-y-1">
+                                    <p>Reservas recomendadas</p>
+                                    <p>Dress code: Elegante casual</p>
+                                    <p>Aceita cartões e PIX</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mapa Interativo -->
+                <div class="border border-yellow-600/30 rounded-xl overflow-hidden shadow-lg">
+                    <div class="bg-slate-700/50 p-4 border-b border-yellow-600/30">
+                        <h3 class="royal-font text-lg text-yellow-600 text-center">📍 Nossa Localização</h3>
+                    </div>
+                    <div class="relative">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975!2d-46.6722!3d-23.5505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sRua%20Augusta%2C%202500%20-%20Jardins%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt!2sbr!4v1635789012345!5m2!1spt!2sbr"
+                            width="100%" 
+                            height="400" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="w-full">
+                        </iframe>
+                        
+                        <!-- Overlay com botão para abrir no Google Maps -->
+                        <div class="absolute bottom-4 right-4">
+                            <a href="https://maps.google.com/?q=Rua+Augusta+2500+Jardins+São+Paulo+SP" 
+                               target="_blank"
+                               class="bg-yellow-600 hover:bg-yellow-700 text-slate-900 px-4 py-2 rounded-full font-semibold elegant-font shadow-lg transition-all duration-300 flex items-center space-x-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                <span>Ver no Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-6 sm:py-8 border-t border-yellow-600/20 px-4">
+            <div class="flex items-center justify-center mb-4">
+                <div class="h-px bg-gradient-to-r from-transparent via-yellow-600 to-transparent w-16 sm:w-24"></div>
+                <span class="text-yellow-600 text-lg sm:text-xl mx-2 sm:mx-4">♔</span>
+                <div class="h-px bg-gradient-to-r from-transparent via-yellow-600 to-transparent w-16 sm:w-24"></div>
+            </div>
+            <p class="elegant-font text-gray-400 text-base sm:text-lg">Uma experiência gastronômica digna da realeza</p>
+            <p class="elegant-font text-gray-500 mt-2 text-sm sm:text-base">Reservas: (11) 9999-8888 | contato@leroyalgrill.com.br</p>
+        </footer>
+    </div>
+
+    <!-- Overlay -->
+    <div id="productOverlay" class="product-overlay" onclick="closeProduct()"></div>
+
+    <!-- Janela de Detalhes do Produto -->
+    <div id="productDetails" class="product-details">
+        <span class="close-btn" onclick="closeProduct()">&times;</span>
+        <div id="productContent">
+            <!-- Conteúdo será inserido aqui dinamicamente -->
+        </div>
+        <!-- Indicador de scroll elegante -->
+        <div id="scrollIndicator" class="scroll-indicator">
+            <div class="scroll-arrow">⌄</div>
+            <div class="scroll-text elegant-font">Role para ver mais</div>
+        </div>
+    </div>
+
+    <script>
+        const products = {
+            foiegras: {
+                title: "Foie Gras Imperial",
+                price: "R$ 180",
+                emoji: "🍽️",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80",
+                description: "Uma iguaria francesa incomparável, nosso foie gras é grelhado com maestria e acompanhado de uma redução de vinho do Porto que realça sua cremosidade natural. Os figos caramelizados adicionam doçura sutil, enquanto o brioche artesanal oferece a textura perfeita.",
+                details: ["Foie gras francês premium", "Redução de vinho do Porto", "Figos caramelizados", "Brioche artesanal tostado"]
+            },
+            carpaccio: {
+                title: "Carpaccio de Wagyu",
+                price: "R$ 220",
+                emoji: "🥩",
+                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                description: "Finas lâminas de Wagyu A5 cortadas na perfeição, servidas cruas e temperadas com azeite extra virgem. A rúcula selvagem adiciona um toque picante, enquanto o parmesão 24 meses e a trufa negra do Périgord elevam este prato a um nível extraordinário.",
+                details: ["Wagyu A5 japonês", "Rúcula selvagem", "Parmesão 24 meses", "Trufa negra do Périgord"]
+            },
+            ostras: {
+                title: "Ostras Royales",
+                price: "R$ 45/unid",
+                emoji: "🦪",
+                image: "https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80",
+                description: "Ostras Gillardeau francesas, consideradas entre as melhores do mundo, servidas com mignonette de champagne e caviar Ossetra. Cada ostra oferece o sabor puro do oceano, complementado pela efervescência do champagne e a sofisticação do caviar.",
+                details: ["Ostras Gillardeau francesas", "Mignonette de champagne", "Caviar Ossetra", "Frescor do oceano"]
+            },
+            tartare: {
+                title: "Tartare de Cordeiro",
+                price: "R$ 165",
+                emoji: "🍖",
+                image: "https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1631&q=80",
+                description: "Cordeiro patagônico finamente picado e temperado com alcaparras, mostarda Dijon e finalizado com gema de ovo de codorna. Este prato oferece sabores intensos e uma textura única, representando a tradição culinária em sua forma mais pura.",
+                details: ["Cordeiro patagônico", "Alcaparras", "Mostarda Dijon", "Gema de ovo de codorna"]
+            },
+            wagyu: {
+                title: "Wagyu A5 Imperial",
+                price: "R$ 890",
+                emoji: "🥩",
+                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                description: "O Wagyu A5 representa o ápice da excelência em carnes bovinas. Originário do Japão, este corte excepcional é conhecido por seu marmoreado incomparável, que derrete na boca proporcionando uma experiência gastronômica única.",
+                details: ["Classificação A5 (máxima qualidade)", "Marmoreado excepcional", "Sal marinho de Guérande", "Wasabi fresco", "Porção: 300g | Tempo: 25 min"]
+            },
+            tomahawk: {
+                title: "Tomahawk Real",
+                price: "R$ 650",
+                emoji: "🪓",
+                image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                description: "O Tomahawk é um corte espetacular que impressiona tanto pela apresentação quanto pelo sabor. Com seu osso longo característico e generosa porção de carne, este corte maturado por 45 dias oferece uma experiência gastronômica memorável para compartilhar.",
+                details: ["Corte ribeye com osso longo", "Maturado por 45 dias", "Grelhado no carvão", "Manteiga de ervas finas", "Porção: 1,2kg (2-3 pessoas) | Tempo: 35 min"]
+            },
+            wellington: {
+                title: "Filet Wellington Nobre",
+                price: "R$ 420",
+                emoji: "👑",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80",
+                description: "Uma obra-prima da culinária clássica, nosso Wellington combina o filet mignon mais tenro com duxelles de cogumelos porcini e massa folhada artesanal. Cada fatia revela camadas de sabores harmoniosos que conquistam os paladares mais exigentes.",
+                details: ["Filet mignon premium", "Duxelles de porcini", "Massa folhada artesanal", "Molho de vinho tinto", "Porção: 400g | Tempo: 40 min"]
+            },
+            cordeiro: {
+                title: "Cordeiro da Patagônia",
+                price: "R$ 380",
+                emoji: "🐑",
+                image: "https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1631&q=80",
+                description: "Direto dos campos selvagens da Patagônia, nosso carré de cordeiro oferece um sabor único e intenso. A crosta de ervas provençais realça a naturalidade da carne, enquanto o ratatouille e o jus de Malbec completam esta experiência gastronômica excepcional.",
+                details: ["Cordeiro patagônico", "Crosta de ervas provençais", "Ratatouille", "Jus de vinho Malbec", "Porção: 350g | Tempo: 30 min"]
+            },
+            batatas: {
+                title: "Batatas Duquesa",
+                price: "R$ 85",
+                emoji: "🥔",
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                description: "Batatas cremosas preparadas no estilo clássico francês, enriquecidas com trufa negra e queijo gruyère. Cada porção é cuidadosamente moldada e dourada, oferecendo uma textura aveludada e sabores sofisticados que complementam perfeitamente nossas carnes nobres.",
+                details: ["Estilo clássico francês", "Trufa negra", "Queijo gruyère", "Textura aveludada"]
+            },
+            aspargos: {
+                title: "Aspargos Grelhados",
+                price: "R$ 75",
+                emoji: "🌿",
+                image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80",
+                description: "Aspargos frescos grelhados no ponto perfeito, mantendo sua textura crocante e sabor natural. Acompanhados de um delicado molho hollandaise com limão siciliano, que adiciona cremosidade e um toque cítrico refrescante a este acompanhamento clássico.",
+                details: ["Aspargos frescos", "Grelhados no ponto", "Molho hollandaise", "Limão siciliano"]
+            },
+            cogumelos: {
+                title: "Cogumelos Selvagens",
+                price: "R$ 95",
+                emoji: "🍄",
+                image: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80",
+                description: "Uma seleção especial de cogumelos selvagens salteados com alho fresco e tomilho aromático. Esta mistura oferece sabores terrosos e complexos, com texturas variadas que criam uma experiência gastronômica rica e satisfatória, perfeita para acompanhar nossas carnes.",
+                details: ["Seleção de cogumelos selvagens", "Alho fresco", "Tomilho aromático", "Sabores terrosos"]
+            },
+            souffle: {
+                title: "Soufflé de Chocolate",
+                price: "R$ 120",
+                emoji: "🍫",
+                image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80",
+                description: "Um soufflé clássico preparado com chocolate Valrhona 70%, conhecido por sua qualidade excepcional. Servido quente e acompanhado de sorvete de baunilha Madagascar, este doce oferece contrastes perfeitos de temperatura e sabor, criando uma experiência memorável.",
+                details: ["Chocolate Valrhona 70%", "Servido quente", "Sorvete de baunilha Madagascar", "Contraste de temperaturas"]
+            },
+            brulee: {
+                title: "Crème Brûlée Real",
+                price: "R$ 95",
+                emoji: "🍮",
+                image: "https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                description: "A sobremesa francesa mais icônica, preparada com baunilha de Tahiti e finalizada com açúcar cristalizado caramelizado na hora. O contraste entre o creme sedoso e a crosta crocante de açúcar queimado cria uma experiência sensorial única e inesquecível.",
+                details: ["Baunilha de Tahiti", "Açúcar cristalizado", "Caramelizado na hora", "Crosta crocante"]
+            }
+        };
+
+        function showProduct(productId) {
+            const product = products[productId];
+            if (!product) return;
+
+            const content = `
+                <div class="mb-6">
+                    <div class="mb-6">
+                        <img src="${product.image}" alt="${product.title}" class="w-full h-64 sm:h-80 object-cover rounded-t-lg shadow-lg" onerror="this.style.display='none';">
+                    </div>
+                    <div class="text-center px-6">
+                        <div class="text-4xl mb-3">${product.emoji}</div>
+                        <h2 class="royal-font text-2xl font-bold text-yellow-600 mb-2">${product.title}</h2>
+                        <p class="elegant-font text-xl text-gray-300">${product.price}</p>
+                    </div>
+                </div>
+                
+                <div class="mb-6 px-6">
+                    <p class="elegant-font text-gray-300 text-base leading-relaxed mb-4">${product.description}</p>
+                    
+                    <div class="bg-slate-800/50 rounded-lg p-4">
+                        <h3 class="royal-font text-lg text-yellow-600 mb-3">Características:</h3>
+                        <ul class="elegant-font text-gray-400 space-y-2">
+                            ${product.details.map(detail => `<li class="flex items-start"><span class="text-yellow-600 mr-2">•</span>${detail}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="text-center px-6 pb-16">
+                    <button onclick="closeProduct()" class="bg-yellow-600 hover:bg-yellow-700 text-slate-900 font-semibold py-2 px-6 rounded-full transition-colors duration-300 elegant-font">
+                        Fechar
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('productContent').innerHTML = content;
+            document.getElementById('productOverlay').classList.add('show');
+            document.getElementById('productDetails').classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            // Configurar o indicador de scroll
+            setupScrollIndicator();
+        }
+
+        function closeProduct() {
+            document.getElementById('productOverlay').classList.remove('show');
+            document.getElementById('productDetails').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Função para configurar o indicador de scroll
+        function setupScrollIndicator() {
+            const modal = document.getElementById('productDetails');
+            const indicator = document.getElementById('scrollIndicator');
+            
+            // Verificar se há conteúdo para rolar
+            function checkScrollable() {
+                const hasScroll = modal.scrollHeight > modal.clientHeight;
+                const isAtBottom = modal.scrollTop + modal.clientHeight >= modal.scrollHeight - 10;
+                
+                if (!hasScroll || isAtBottom) {
+                    indicator.classList.add('hidden');
+                } else {
+                    indicator.classList.remove('hidden');
+                }
+            }
+            
+            // Verificar inicialmente após um pequeno delay para garantir que o conteúdo foi renderizado
+            setTimeout(checkScrollable, 100);
+            
+            // Adicionar listener de scroll
+            modal.addEventListener('scroll', checkScrollable);
+            
+            // Adicionar funcionalidade de clique na seta
+            indicator.addEventListener('click', function() {
+                modal.scrollBy({
+                    top: 200,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Remover listeners antigos se existirem
+            modal.removeEventListener('scroll', checkScrollable);
+            
+            // Adicionar novamente
+            modal.addEventListener('scroll', checkScrollable);
+        }
+
+        // Fechar com ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeProduct();
+            }
+        });
+
+        // Função para criar brasas elegantes
+        function createEmber() {
+            const emberContainer = document.getElementById('emberContainer');
+            const ember = document.createElement('div');
+            ember.className = 'ember';
+            
+            // Variações de tamanho
+            const sizeVariations = ['small', '', 'large'];
+            const randomSize = sizeVariations[Math.floor(Math.random() * sizeVariations.length)];
+            if (randomSize) ember.classList.add(randomSize);
+            
+            // Posição horizontal aleatória
+            ember.style.left = Math.random() * 100 + '%';
+            
+            // Duração aleatória da animação
+            const duration = 8 + Math.random() * 6; // Entre 8 e 14 segundos
+            ember.style.animationDuration = duration + 's';
+            
+            // Delay aleatório
+            ember.style.animationDelay = -(Math.random() * duration) + 's';
+            
+            emberContainer.appendChild(ember);
+            
+            // Remover a brasa após a animação
+            setTimeout(() => {
+                if (ember.parentNode) {
+                    ember.parentNode.removeChild(ember);
+                }
+            }, duration * 1000);
+        }
+        
+        // Função para inicializar o sistema de brasas
+        function initEmberSystem() {
+            // Criar brasas iniciais
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createEmber(), i * 200);
+            }
+            
+            // Continuar criando brasas periodicamente
+            setInterval(() => {
+                createEmber();
+            }, 800);
+        }
+
+        // Animações de entrada
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar sistema de brasas
+            initEmberSystem();
+            
+            // Animar elementos na carga da página
+            const loadElements = document.querySelectorAll('.animate-on-load');
+            loadElements.forEach(element => {
+                element.style.opacity = '1';
+            });
+
+            // Configurar observer para animações no scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos com animação no scroll
+            const scrollElements = document.querySelectorAll('.animate-on-scroll');
+            scrollElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'973492e2961709d3',t:'MTc1NTg4ODgxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
